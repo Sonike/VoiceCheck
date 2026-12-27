@@ -1,0 +1,13 @@
+.git
+.cache
+.data
+.models
+.venv
+.runs
+.pytest_cache
+.ruff_cache
+**/__pycache__
+frontend
+*.env
+docs
+tests

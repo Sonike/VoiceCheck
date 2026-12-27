@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "total": 30,
+    "pages": 3,
+    "by_type": {
+      "title": 12,
+      "text": 18
+    }
+  },
+  "elements": [
+    {
+      "type": "title",
+      "page": 1,
+      "content": "室内试验设计"
+    },
+    {
+      "type": "title",
+      "page": 1,
+      "content": "设备分组"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "室内试验使用 24 台传感器，A、B 两组各 12 台。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "两组终端均安装在同一间教室，安装高度一致。"
+    },
+    {
+      "type": "title",
+      "page": 1,
+      "content": "采样与上报"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "A 组每 60 秒采样一次，B 组每 30 秒采样一次。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "终端先在本地缓存采样值，再按统一的上报计划打包发送。"
+    },
+    {
+      "type": "title",
+      "page": 1,
+      "content": "试验范围"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "室内试验持续 48 小时，全程使用同一台网关。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "本报告只讨论这次试验，未比较不同楼层的覆盖情况。"
+    },
+    {
+      "type": "title",
+      "page": 2,
+      "content": "室内传输结果"
+    },
+    {
+      "type": "title",
+      "page": 2,
+      "content": "送达率定义"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "送达率按网关收到的有效数据包数除以该组发包数计算。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "同一个数据包只计一次，重复到达的副本不重复计入。"
+    },
+    {
+      "type": "title",
+      "page": 2,
+      "content": "两组记录"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "室内 A 组发出 1000 包，有效送达 800 包，送达率 80%。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。"
+    },
+    {
+      "type": "title",
+      "page": 2,
+      "content": "端到端延迟"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "室内 A 组延迟中位数为 120 毫秒，B 组为 95 毫秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "延迟统计仅包括成功送达的包，未记录最大延迟。"
+    },
+    {
+      "type": "title",
+      "page": 3,
+      "content": "室外复测与局限"
+    },
+    {
+      "type": "title",
+      "page": 3,
+      "content": "复测范围"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "室外复测只使用 B 组的 12 台设备，持续 6 小时。"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "复测网关部署在走廊，终端部署在楼外的空地。"
+    },
+    {
+      "type": "title",
+      "page": 3,
+      "content": "室外记录"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "室外 B 组端到端延迟中位数为 140 毫秒。"
+    },
+    {
+      "type": "title",
+      "page": 3,
+      "content": "结论边界"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "试验未记录电池消耗、芯片温度或设备采购价格。"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "content": "两次试验的场地与时长均不同，现有数据无法单独确定场地的影响。"
+    }
+  ]
+}

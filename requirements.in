@@ -1,0 +1,11 @@
+fastapi>=0.120,<1
+uvicorn>=0.37,<1
+python-multipart>=0.0.22
+pypdf>=6.9,<8
+pillow>=12,<14
+httpx>=0.28,<1
+langgraph>=1,<2
+numpy>=2,<3
+tokenizers>=0.22
+onnxruntime>=1.22
+faster-whisper>=1.2,<2

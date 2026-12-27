@@ -1,0 +1,14 @@
+services:
+  voicecheck:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - data:/data
+      - ./.models:/models:ro
+    environment:
+      VC_API_BASE: ${VC_API_BASE:-}
+      VC_MODEL: ${VC_MODEL:-}
+      VC_API_KEY: ${VC_API_KEY:-}
+volumes:
+  data:

@@ -1,0 +1,228 @@
+{
+  "dataset": "transfer",
+  "method": "literal",
+  "model": "none",
+  "bge": false,
+  "seconds": 0.0,
+  "arch": "arm64",
+  "python": "3.12.13",
+  "sha256": "7f1016422257649eb8d79a21aaa4ef373533c01be3475ecbd67cb84a020e4a74",
+  "metrics": {
+    "total": 18,
+    "correct": 6,
+    "macro_f1": 0.1667,
+    "joint": 0,
+    "grounded": 12,
+    "invalid": 0,
+    "median_ms": 0.0,
+    "tokens": 0,
+    "calls": 0,
+    "confusion": [
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "report": "共享单车巡检",
+      "text": "一共检查了两百四十辆单车。",
+      "truth": "支持",
+      "gold": [
+        1
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "共享单车巡检",
+      "text": "西站不合格的车辆有 4 辆。",
+      "truth": "支持",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "共享单车巡检",
+      "text": "南站因车灯故障停用的单车有 12 辆。",
+      "truth": "矛盾",
+      "gold": [
+        3
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "共享单车巡检",
+      "text": "抽检都安排在周末下午。",
+      "truth": "矛盾",
+      "gold": [
+        5
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "共享单车巡检",
+      "text": "这些车的平均维修费用是 8 元。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "共享单车巡检",
+      "text": "北站的单车使用频率最高。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "有效问卷占全部回收问卷的九成。",
+      "truth": "支持",
+      "gold": [
+        1
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "导览功能使用率改版后提高了 10 个百分点。",
+      "truth": "支持",
+      "gold": [
+        3,
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "有效问卷有 600 份。",
+      "truth": "矛盾",
+      "gold": [
+        1
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "首次来访的人占了有效答卷人数的六成。",
+      "truth": "矛盾",
+      "gold": [
+        2
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "受访者平均年龄是 27 岁。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "数字展馆体验回访",
+      "text": "超过半数的受访者购买了纪念品。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "二号线识别标签平均需要 400 毫秒。",
+      "truth": "支持",
+      "gold": [
+        3
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "一号线复测时每分钟比初测多分拣 15 件。",
+      "truth": "支持",
+      "gold": [
+        1,
+        5
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "二号线也参加了复测。",
+      "truth": "矛盾",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "一号线复测持续了 3 小时。",
+      "truth": "矛盾",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "二号线比一号线省电。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "仓库分拣测试",
+      "text": "二号线速度更快的原因是传送带更宽。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    }
+  ]
+}

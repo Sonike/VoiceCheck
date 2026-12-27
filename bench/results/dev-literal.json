@@ -1,0 +1,222 @@
+{
+ "dataset": "dev",
+ "method": "literal",
+ "model": "none",
+ "bge": false,
+ "arch": "arm64",
+ "python": "3.12.13",
+ "code": "cdbc2df34beef0fd",
+ "sha256": "66fe7b7f816eca073037969ee34c703b664b6006f387c3ce1315503c44dc9284",
+ "metrics": {
+  "total": 15,
+  "correct": 7,
+  "ci95": [
+   0.2481,
+   0.6988
+  ],
+  "macro_f1": 0.3757,
+  "proved": 7,
+  "joint": 2,
+  "grounded": 10,
+  "false_support": 0,
+  "invalid": 0,
+  "median_ms": 0,
+  "p95_ms": 0,
+  "tokens": 0,
+  "calls": 0,
+  "settled": 0,
+  "confusion": [
+   [
+    2,
+    0,
+    3
+   ],
+   [
+    0,
+    0,
+    5
+   ],
+   [
+    0,
+    0,
+    5
+   ]
+  ]
+ },
+ "rows": [
+  {
+   "report": "无线传感器",
+   "text": "室内两组各有 12 台传感器。",
+   "truth": "支持",
+   "gold": [
+    3
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组每分钟采样一次。",
+   "truth": "矛盾",
+   "gold": [
+    6
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "B 组实际续航时间更长。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的送达率相较 A 组提升了 12%。",
+   "truth": "矛盾",
+   "gold": [
+    16,
+    17
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的延迟中位数为 0.095 秒。",
+   "truth": "支持",
+   "gold": [
+    19
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 A 组延迟最大值为 120 毫秒。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外 B 组的送达率达到了 92%。",
+   "truth": "矛盾",
+   "gold": [
+    26
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内试验持续 48 小时，全程使用同一台网关。",
+   "truth": "支持",
+   "gold": [
+    9
+   ],
+   "label": "支持",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验持续 48 小时，全程使用同一台网关。",
+     "key": 9
+    }
+   ],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+   "truth": "支持",
+   "gold": [
+    23
+   ],
+   "label": "支持",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+     "key": 23
+    }
+   ],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "改用 B 组方案，每台设备的采购成本能降低 20 元。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外复测中，B 组送达率比它在室内低 4 个百分点。",
+   "truth": "支持",
+   "gold": [
+    17,
+    26
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的延迟中位数比 A 组高 25 毫秒。",
+   "truth": "矛盾",
+   "gold": [
+    19
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外送达率的下降完全是场地变化造成的。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内两组总共收到了 1800 个有效包。",
+   "truth": "矛盾",
+   "gold": [
+    16,
+    17
+   ],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  },
+  {
+   "report": "无线传感器",
+   "text": "把网关移到楼上，送达率还能提高。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "evidence": [],
+   "ms": 0
+  }
+ ]
+}

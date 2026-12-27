@@ -1,0 +1,1265 @@
+{
+ "dataset": "holdout",
+ "method": "rag",
+ "model": "qwen",
+ "bge": true,
+ "arch": "arm64",
+ "python": "3.12.13",
+ "code": "cdbc2df34beef0fd",
+ "sha256": "10e745a17e34c47ee65552a489450d1840df3542c91ab416d1ab704ebdeace6f",
+ "metrics": {
+  "total": 18,
+  "correct": 15,
+  "ci95": [
+   0.6078,
+   0.9416
+  ],
+  "macro_f1": 0.8302,
+  "proved": 15,
+  "joint": 7,
+  "grounded": 12,
+  "false_support": 0,
+  "invalid": 0,
+  "median_ms": 1545.0,
+  "p95_ms": 2584,
+  "tokens": 8853,
+  "calls": 18,
+  "settled": 0,
+  "confusion": [
+   [
+    4,
+    1,
+    1
+   ],
+   [
+    0,
+    6,
+    0
+   ],
+   [
+    0,
+    1,
+    5
+   ]
+  ],
+  "recall": [
+   12,
+   12
+  ]
+ },
+ "rows": [
+  {
+   "report": "图书漂流月报",
+   "text": "五月收到的书比四月多 80 册。",
+   "truth": "支持",
+   "gold": [
+    1
+   ],
+   "label": "支持",
+   "reason": "原文1显示四月320册、五月400册，差值80册，直接支持口播。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "图书漂流月报",
+     "page": 1,
+     "quote": "四月共收到了 320 册捐赠图书，五月收到 400 册。",
+     "doc": 0,
+     "key": 1
+    },
+    {
+     "source": "图书漂流月报",
+     "page": 1,
+     "quote": "五月收到的图书中，儿童读物占 25%。",
+     "doc": 0,
+     "key": 2
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "五月收到的书比四月多 80 册。",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      5
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      1,
+      2
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      1,
+      2
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 437,
+   "tokens_out": 63,
+   "invalid": false,
+   "ms": 1827,
+   "retrieved": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    5
+   ]
+  },
+  {
+   "report": "图书漂流月报",
+   "text": "五月收到了 100 册儿童读物。",
+   "truth": "支持",
+   "gold": [
+    1,
+    2
+   ],
+   "label": "证据不足",
+   "reason": "儿童读物占比25%无绝对数量，无法推导100册具体数值",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "五月收到了 100 册儿童读物。",
+     "ids": [
+      2,
+      1,
+      3,
+      6,
+      4,
+      5
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 435,
+   "tokens_out": 41,
+   "invalid": false,
+   "ms": 1381,
+   "retrieved": [
+    2,
+    1,
+    3,
+    6,
+    4,
+    5
+   ]
+  },
+  {
+   "report": "图书漂流月报",
+   "text": "四月份西区也开放了捐赠箱。",
+   "truth": "矛盾",
+   "gold": [
+    3
+   ],
+   "label": "矛盾",
+   "reason": "四月仅东区开放捐赠箱，西区未提及，与口播直接冲突",
+   "suggestion": "四月份仅东区开放了捐赠箱",
+   "evidence": [
+    {
+     "source": "图书漂流月报",
+     "page": 1,
+     "quote": "四月份仅有东区开放了捐赠箱。",
+     "doc": 0,
+     "key": 3
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "四月份西区也开放了捐赠箱。",
+     "ids": [
+      3,
+      1,
+      6,
+      5,
+      2,
+      4
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      3
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      3
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      3
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 433,
+   "tokens_out": 48,
+   "invalid": false,
+   "ms": 1574,
+   "retrieved": [
+    3,
+    1,
+    6,
+    5,
+    2,
+    4
+   ]
+  },
+  {
+   "report": "图书漂流月报",
+   "text": "五月丢失了两本图书。",
+   "truth": "矛盾",
+   "gold": [
+    4
+   ],
+   "label": "矛盾",
+   "reason": "原文明确指出两个月内未发生图书遗失，直接矛盾。",
+   "suggestion": "五月没有丢失图书。",
+   "evidence": [
+    {
+     "source": "图书漂流月报",
+     "page": 2,
+     "quote": "两个月内均未发生图书遗失。",
+     "doc": 0,
+     "key": 4
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "五月丢失了两本图书。",
+     "ids": [
+      2,
+      4,
+      1,
+      6,
+      3,
+      5
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 430,
+   "tokens_out": 39,
+   "invalid": false,
+   "ms": 1818,
+   "retrieved": [
+    2,
+    4,
+    1,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "report": "图书漂流月报",
+   "text": "多数捐赠者住在东区。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "无原文提及捐赠者居住地分布或与东区关联，仅东区开放捐赠箱不等于多数捐赠者住东区",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "多数捐赠者住在东区。",
+     "ids": [
+      3,
+      5,
+      1,
+      6,
+      2,
+      4
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 430,
+   "tokens_out": 57,
+   "invalid": false,
+   "ms": 2159,
+   "retrieved": [
+    3,
+    5,
+    1,
+    6,
+    2,
+    4
+   ]
+  },
+  {
+   "report": "图书漂流月报",
+   "text": "下一个捐赠箱将设在学校门口。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "原文未提及学校门口位置，仅说位置未定",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "下一个捐赠箱将设在学校门口。",
+     "ids": [
+      6,
+      3,
+      5,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 431,
+   "tokens_out": 33,
+   "invalid": false,
+   "ms": 1276,
+   "retrieved": [
+    6,
+    3,
+    5,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "周三的彩排时长为一个半小时。",
+   "truth": "支持",
+   "gold": [
+    1
+   ],
+   "label": "支持",
+   "reason": "原文明确指出彩排持续90分钟，即1.5小时，与口播一致。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "小剧场排练记录",
+     "page": 1,
+     "quote": "周三彩排在下午两点开始，持续 90 分钟。",
+     "doc": 0,
+     "key": 1
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "周三的彩排时长为一个半小时。",
+     "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      1
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      1
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      1
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 449,
+   "tokens_out": 51,
+   "invalid": false,
+   "ms": 1622,
+   "retrieved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "正式演出当天座位使用率为 90%。",
+   "truth": "支持",
+   "gold": [
+    5
+   ],
+   "label": "支持",
+   "reason": "正式演出有180位观众，共200个座位，使用率180/200=90%。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "小剧场排练记录",
+     "page": 2,
+     "quote": "正式演出时有 180 位观众到场，现场共设置 200 个座位。",
+     "doc": 0,
+     "key": 5
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "正式演出当天座位使用率为 90%。",
+     "ids": [
+      5,
+      4,
+      3,
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      5
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      5
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      5
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 450,
+   "tokens_out": 60,
+   "invalid": false,
+   "ms": 1780,
+   "retrieved": [
+    5,
+    4,
+    3,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "正式演出最后在周五举行。",
+   "truth": "矛盾",
+   "gold": [
+    4
+   ],
+   "label": "矛盾",
+   "reason": "原文明确演出改至周六，非周五，与口播日期直接冲突",
+   "suggestion": "正式演出最后在周六举行",
+   "evidence": [
+    {
+     "source": "小剧场排练记录",
+     "page": 1,
+     "quote": "本次演出原定在周五举行。",
+     "doc": 0,
+     "key": 3
+    },
+    {
+     "source": "小剧场排练记录",
+     "page": 2,
+     "quote": "场地维修后，正式演出改在周六晚上举行。",
+     "doc": 0,
+     "key": 4
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "正式演出最后在周五举行。",
+     "ids": [
+      3,
+      4,
+      5,
+      1,
+      6,
+      2
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      3,
+      4
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      3,
+      4
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      3,
+      4
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 446,
+   "tokens_out": 44,
+   "invalid": false,
+   "ms": 1512,
+   "retrieved": [
+    3,
+    4,
+    5,
+    1,
+    6,
+    2
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "18 名演员都是第一次参加彩排。",
+   "truth": "矛盾",
+   "gold": [
+    2
+   ],
+   "label": "矛盾",
+   "reason": "原文明确指出6名演员是首次参加，非18名。",
+   "suggestion": "6名演员是首次参加彩排。",
+   "evidence": [
+    {
+     "source": "小剧场排练记录",
+     "page": 1,
+     "quote": "参与彩排的演员有 18 名，其中 6 名是首次参加。",
+     "doc": 0,
+     "key": 2
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "18 名演员都是第一次参加彩排。",
+     "ids": [
+      2,
+      1,
+      5,
+      3,
+      6,
+      4
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      2
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      2
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      2
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 449,
+   "tokens_out": 44,
+   "invalid": false,
+   "ms": 1368,
+   "retrieved": [
+    2,
+    1,
+    5,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "观众给这场演出打了九分。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "原文未提及观众满意度调查或评分，无依据支持九分评分",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "观众给这场演出打了九分。",
+     "ids": [
+      5,
+      6,
+      3,
+      4,
+      2,
+      1
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 447,
+   "tokens_out": 36,
+   "invalid": false,
+   "ms": 1253,
+   "retrieved": [
+    5,
+    6,
+    3,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "report": "小剧场排练记录",
+   "text": "周六演出持续了两个小时。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "原文未提及周六演出时长，仅知时间与彩排时间不同，无法推断持续时长",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "周六演出持续了两个小时。",
+     "ids": [
+      4,
+      3,
+      1,
+      5,
+      2,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 445,
+   "tokens_out": 46,
+   "invalid": false,
+   "ms": 1437,
+   "retrieved": [
+    4,
+    3,
+    1,
+    5,
+    2,
+    6
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "乙机的平均耗电量比甲机低 20%。",
+   "truth": "支持",
+   "gold": [
+    2
+   ],
+   "label": "矛盾",
+   "reason": "甲机耗电2.5千瓦时，乙机2千瓦时，差值为0.5，占比(0.5/2.5)=20%，但原文未提乙机低20%，直接推断矛盾",
+   "suggestion": "乙机的平均耗电量比甲机低20%",
+   "evidence": [
+    {
+     "source": "设备烘干工艺对照",
+     "page": 1,
+     "quote": "相同负载下，甲机每轮耗电量平均为 2.5 千瓦时，乙机平均为 2 千瓦时。",
+     "doc": 0,
+     "key": 2
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "乙机的平均耗电量比甲机低 20%。",
+     "ids": [
+      2,
+      3,
+      4,
+      5,
+      1,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      2
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      2
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      2
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 450,
+   "tokens_out": 83,
+   "invalid": false,
+   "ms": 2584,
+   "retrieved": [
+    2,
+    3,
+    4,
+    5,
+    1,
+    6
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "甲机的标称重量为 18000 克。",
+   "truth": "支持",
+   "gold": [
+    3
+   ],
+   "label": "支持",
+   "reason": "标称重量18千克等于18000克，原文明确提及，单位换算正确。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "设备烘干工艺对照",
+     "page": 1,
+     "quote": "甲机标称重量为 18 千克。",
+     "doc": 0,
+     "key": 3
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "甲机的标称重量为 18000 克。",
+     "ids": [
+      3,
+      2,
+      4,
+      1,
+      6,
+      5
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      3
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      3
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      3
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 451,
+   "tokens_out": 59,
+   "invalid": false,
+   "ms": 1819,
+   "retrieved": [
+    3,
+    2,
+    4,
+    1,
+    6,
+    5
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "试验时两台设备都打开了节能模式。",
+   "truth": "矛盾",
+   "gold": [
+    5
+   ],
+   "label": "矛盾",
+   "reason": "原文明确两款设备均未开启节能模式，与口播直接冲突。",
+   "suggestion": "试验时两台设备都没打开节能模式。",
+   "evidence": [
+    {
+     "source": "设备烘干工艺对照",
+     "page": 2,
+     "quote": "两款设备均未开启节能模式。",
+     "doc": 0,
+     "key": 5
+    },
+    {
+     "source": "设备烘干工艺对照",
+     "page": 2,
+     "quote": "本次试验没有记录环境湿度。",
+     "doc": 0,
+     "key": 6
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "试验时两台设备都打开了节能模式。",
+     "ids": [
+      5,
+      6,
+      1,
+      2,
+      4,
+      3
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      5,
+      6
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      5,
+      6
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      5,
+      6
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 445,
+   "tokens_out": 48,
+   "invalid": false,
+   "ms": 1487,
+   "retrieved": [
+    5,
+    6,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "乙机的噪声峰值是 42 分贝。",
+   "truth": "矛盾",
+   "gold": [
+    4
+   ],
+   "label": "矛盾",
+   "reason": "原文明确乙机最大噪声为52分贝，非42分贝",
+   "suggestion": "乙机的噪声峰值是52分贝",
+   "evidence": [
+    {
+     "source": "设备烘干工艺对照",
+     "page": 2,
+     "quote": "乙机在三轮测试中的最大噪声为 52 分贝。",
+     "doc": 0,
+     "key": 4
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "乙机的噪声峰值是 42 分贝。",
+     "ids": [
+      4,
+      2,
+      3,
+      1,
+      6,
+      5
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 447,
+   "tokens_out": 47,
+   "invalid": false,
+   "ms": 1516,
+   "retrieved": [
+    4,
+    2,
+    3,
+    1,
+    6,
+    5
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "甲机比乙机更安静。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "矛盾",
+   "reason": "乙机最大噪声52分贝，甲机无数据，无法比较安静程度，原句错误",
+   "suggestion": "乙机最大噪声为52分贝，甲机噪声数据缺失，无法判断谁更安静",
+   "evidence": [
+    {
+     "source": "设备烘干工艺对照",
+     "page": 2,
+     "quote": "乙机在三轮测试中的最大噪声为 52 分贝。",
+     "doc": 0,
+     "key": 4
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "甲机比乙机更安静。",
+     "ids": [
+      2,
+      3,
+      4,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      4
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      4
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 443,
+   "tokens_out": 63,
+   "invalid": false,
+   "ms": 1808,
+   "retrieved": [
+    2,
+    3,
+    4,
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "report": "设备烘干工艺对照",
+   "text": "乙机烘干速度更快。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "原文未提及烘干速度对比，无相关数据支持。",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "乙机烘干速度更快。",
+     "ids": [
+      1,
+      4,
+      2,
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 441,
+   "tokens_out": 32,
+   "invalid": false,
+   "ms": 1179,
+   "retrieved": [
+    1,
+    4,
+    2,
+    3,
+    5,
+    6
+   ]
+  }
+ ]
+}

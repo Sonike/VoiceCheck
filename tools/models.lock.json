@@ -1,0 +1,106 @@
+{
+  "clip": {
+    "repo": "Xenova/chinese-clip-vit-base-patch16",
+    "rev": "f26904860903e70e050b8f48255e5f48401816e9",
+    "files": {
+      "onnx/model_quantized.onnx": {
+        "size": 190842404,
+        "sha256": "a2c2849329eafb24100acec5a9421a39f8cb445296444c5c98855b69e5e7a751"
+      },
+      "tokenizer.json": {
+        "size": 439124,
+        "sha256": null
+      },
+      "preprocessor_config.json": {
+        "size": 546,
+        "sha256": null
+      }
+    }
+  },
+  "bge": {
+    "repo": "Xenova/bge-small-zh-v1.5",
+    "rev": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+    "files": {
+      "onnx/model_quantized.onnx": {
+        "size": 24010842,
+        "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc"
+      },
+      "tokenizer.json": {
+        "size": 439125,
+        "sha256": null
+      }
+    }
+  },
+  "whisper": {
+    "repo": "Systran/faster-whisper-small",
+    "rev": "536b0662742c02347bc0e980a01041f333bce120",
+    "files": {
+      "config.json": {
+        "size": 2370,
+        "sha256": null
+      },
+      "model.bin": {
+        "size": 483546902,
+        "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+      },
+      "tokenizer.json": {
+        "size": 2203239,
+        "sha256": null
+      },
+      "vocabulary.txt": {
+        "size": 459861,
+        "sha256": null
+      }
+    }
+  },
+  "qwen": {
+    "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "rev": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "files": {
+      "config.json": {
+        "size": 938,
+        "sha256": null
+      },
+      "tokenizer.json": {
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "tokenizer_config.json": {
+        "size": 5440,
+        "sha256": null
+      },
+      "chat_template.jinja": {
+        "size": 4040,
+        "sha256": null
+      },
+      "special_tokens_map.json": {
+        "size": 613,
+        "sha256": null
+      },
+      "model.safetensors": {
+        "size": 2263022417,
+        "sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f"
+      },
+      "model.safetensors.index.json": {
+        "size": 63964,
+        "sha256": null
+      },
+      "generation_config.json": {
+        "size": 238,
+        "sha256": null
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "sha256": null
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "sha256": null
+      },
+      "added_tokens.json": {
+        "size": 707,
+        "sha256": null
+      }
+    }
+  }
+}

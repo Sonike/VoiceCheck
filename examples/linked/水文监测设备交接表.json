@@ -1,0 +1,109 @@
+{
+  "elements": [
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站的雨量和水位由同一套主机汇总。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站的采集周期按新规程执行，具体数值见表中该站的传感器档案。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站使用的传感器档案编号是 KX-203。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站的降雨量每 30 分钟上报一次。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站曾经发生缺电，因此新增了备用电池。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站目前使用的设备于 2025 年更新。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "值班员每 30 分钟检查一次青山水文站的监控。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站的水位传感器已通过出厂测试。"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "content": "青山水文站的采集周期不受汛期影响。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-200 对应的采样间隔为 60 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-201 对应的采样间隔为 45 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-202 对应的采样间隔为 30 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-203 对应的采样间隔为 15 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-204 对应的采样间隔为 20 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-205 对应的采样间隔为 15 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-206 对应的采样间隔为 40 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-207 对应的采样间隔为 30 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-208 对应的采样间隔为 90 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-209 对应的采样间隔为 80 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-210 对应的采样间隔为 60 秒。"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "content": "档案 KX-211 对应的采样间隔为 30 秒。"
+    }
+  ]
+}

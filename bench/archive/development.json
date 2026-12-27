@@ -1,0 +1,597 @@
+{
+ "说明": "开发过程中的记录，供对照文档里的历史数字。这些版本的代码没有保留，不能从仓库重跑；正式结果见 bench/results。",
+ "规则对抗测试_第一版": {
+  "按变换": {
+   "原年份": {
+    "total": 456,
+    "answered": 451,
+    "wrong": 0
+   },
+   "换年份": {
+    "total": 456,
+    "answered": 0,
+    "wrong": 0
+   },
+   "改单值": {
+    "total": 1282,
+    "answered": 1202,
+    "wrong": 0
+   },
+   "反方向": {
+    "total": 475,
+    "answered": 475,
+    "wrong": 0
+   },
+   "换对象或口径": {
+    "total": 131,
+    "answered": 0,
+    "wrong": 0
+   },
+   "错配对象数值": {
+    "total": 76,
+    "answered": 22,
+    "wrong": 0
+   },
+   "调换两项数值": {
+    "total": 38,
+    "answered": 0,
+    "wrong": 0
+   },
+   "非整数硬说整数倍": {
+    "total": 34,
+    "answered": 28,
+    "wrong": 28
+   },
+   "全年改年末": {
+    "total": 110,
+    "answered": 110,
+    "wrong": 110
+   },
+   "全年基期改年末": {
+    "total": 82,
+    "answered": 82,
+    "wrong": 82
+   },
+   "年末改全年": {
+    "total": 23,
+    "answered": 23,
+    "wrong": 23
+   },
+   "人均差额对照": {
+    "total": 2,
+    "answered": 2,
+    "wrong": 0
+   },
+   "人均改总额": {
+    "total": 2,
+    "answered": 2,
+    "wrong": 2
+   }
+  },
+  "作答": 2397,
+  "误判": 245
+ },
+ "规则对抗测试_跨文体48条_第二版": {
+  "作答": 35,
+  "误判": 17
+ },
+ "复核版本": {
+  "原版提示词_旧规则": {
+   "cfever-calib": {
+    "correct": 32,
+    "total": 60,
+    "false_support": 8
+   },
+   "bulletin-calib": {
+    "correct": 28,
+    "total": 36,
+    "false_support": 0
+   }
+  },
+  "先抄记录再下标签_第一轮定稿": {
+   "cfever-calib": {
+    "correct": 36,
+    "total": 60,
+    "false_support": 4
+   },
+   "bulletin-calib": {
+    "correct": 36,
+    "total": 36,
+    "false_support": 0
+   },
+   "holdout": {
+    "correct": 17,
+    "total": 18,
+    "false_support": 0
+   },
+   "transfer": {
+    "correct": 9,
+    "total": 18,
+    "false_support": 0
+   },
+   "dev": {
+    "correct": 12,
+    "total": 15,
+    "false_support": 0
+   }
+  },
+  "拆成断言逐项核对": {
+   "cfever-calib": {
+    "correct": 32,
+    "total": 60,
+    "false_support": 10
+   },
+   "bulletin-calib": {
+    "correct": 34,
+    "total": 36,
+    "false_support": 0
+   }
+  },
+  "只答是否同一件事": {
+   "transfer": {
+    "correct": 9,
+    "total": 18,
+    "false_support": 0
+   }
+  },
+  "写清两种错法_现用": {
+   "cfever-calib": {
+    "correct": 45,
+    "total": 60,
+    "false_support": 5
+   },
+   "bulletin-calib": {
+    "correct": 34,
+    "total": 36,
+    "false_support": 0
+   },
+   "lookup-calib": {
+    "correct": 32,
+    "total": 36,
+    "false_support": 0
+   },
+   "holdout": {
+    "correct": 18,
+    "total": 18,
+    "false_support": 0
+   },
+   "transfer": {
+    "correct": 18,
+    "total": 18,
+    "false_support": 0
+   },
+   "dev": {
+    "correct": 15,
+    "total": 15,
+    "false_support": 0
+   }
+  }
+ },
+ "提示词与分歧处理对比": {
+  "原版": {
+   "transfer": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "holdout": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "dev": {
+    "信复核": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    },
+    "矛盾转支持弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "互翻弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "支持转矛盾弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    }
+   },
+   "bulletin-calib": {
+    "信复核": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    }
+   },
+   "cfever-calib": {
+    "信复核": {
+     "correct": 35,
+     "false_support": 8,
+     "total": 60
+    },
+    "矛盾转支持弃权": {
+     "correct": 36,
+     "false_support": 4,
+     "total": 60
+    },
+    "互翻弃权": {
+     "correct": 36,
+     "false_support": 4,
+     "total": 60
+    },
+    "支持转矛盾弃权": {
+     "correct": 35,
+     "false_support": 8,
+     "total": 60
+    }
+   },
+   "lookup-calib": {
+    "信复核": {
+     "correct": 29,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 28,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 29,
+     "false_support": 0,
+     "total": 36
+    }
+   }
+  },
+  "写清界线": {
+   "transfer": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "holdout": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "dev": {
+    "信复核": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    },
+    "矛盾转支持弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "互翻弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "支持转矛盾弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    }
+   },
+   "bulletin-calib": {
+    "信复核": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    }
+   },
+   "cfever-calib": {
+    "信复核": {
+     "correct": 45,
+     "false_support": 5,
+     "total": 60
+    },
+    "矛盾转支持弃权": {
+     "correct": 41,
+     "false_support": 3,
+     "total": 60
+    },
+    "互翻弃权": {
+     "correct": 41,
+     "false_support": 3,
+     "total": 60
+    },
+    "支持转矛盾弃权": {
+     "correct": 45,
+     "false_support": 5,
+     "total": 60
+    }
+   },
+   "lookup-calib": {
+    "信复核": {
+     "correct": 32,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 31,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 31,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 32,
+     "false_support": 0,
+     "total": 36
+    }
+   }
+  },
+  "写清界线加示例": {
+   "transfer": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "holdout": {
+    "信复核": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "矛盾转支持弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "互翻弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    },
+    "支持转矛盾弃权": {
+     "correct": 18,
+     "false_support": 0,
+     "total": 18
+    }
+   },
+   "dev": {
+    "信复核": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    },
+    "矛盾转支持弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "互翻弃权": {
+     "correct": 14,
+     "false_support": 0,
+     "total": 15
+    },
+    "支持转矛盾弃权": {
+     "correct": 15,
+     "false_support": 0,
+     "total": 15
+    }
+   },
+   "bulletin-calib": {
+    "信复核": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 34,
+     "false_support": 0,
+     "total": 36
+    }
+   },
+   "cfever-calib": {
+    "信复核": {
+     "correct": 40,
+     "false_support": 7,
+     "total": 60
+    },
+    "矛盾转支持弃权": {
+     "correct": 39,
+     "false_support": 3,
+     "total": 60
+    },
+    "互翻弃权": {
+     "correct": 39,
+     "false_support": 3,
+     "total": 60
+    },
+    "支持转矛盾弃权": {
+     "correct": 40,
+     "false_support": 7,
+     "total": 60
+    }
+   },
+   "lookup-calib": {
+    "信复核": {
+     "correct": 33,
+     "false_support": 0,
+     "total": 36
+    },
+    "矛盾转支持弃权": {
+     "correct": 32,
+     "false_support": 0,
+     "total": 36
+    },
+    "互翻弃权": {
+     "correct": 32,
+     "false_support": 0,
+     "total": 36
+    },
+    "支持转矛盾弃权": {
+     "correct": 33,
+     "false_support": 0,
+     "total": 36
+    }
+   }
+  }
+ },
+ "检索文本加标题": {
+  "cfever-calib 首轮召回": {
+   "不加": 37,
+   "加": 37,
+   "共": 40
+  },
+  "bulletin-calib 首轮召回": {
+   "不加": 24,
+   "加": 23,
+   "共": 24
+  }
+ },
+ "保存耗时_毫秒": {
+  "改动前": [
+   17.44,
+   21.32
+  ],
+  "改动后": [
+   2.14,
+   2.39
+  ],
+  "条件": "同一台电脑先后各测两次，8000 片段、500 段口播"
+ }
+}

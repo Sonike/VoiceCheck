@@ -1,0 +1,227 @@
+{
+  "dataset": "holdout",
+  "method": "literal",
+  "model": "none",
+  "bge": false,
+  "seconds": 0.02,
+  "arch": "arm64",
+  "python": "3.12.13",
+  "sha256": "10e745a17e34c47ee65552a489450d1840df3542c91ab416d1ab704ebdeace6f",
+  "metrics": {
+    "total": 18,
+    "correct": 6,
+    "macro_f1": 0.1667,
+    "joint": 0,
+    "grounded": 12,
+    "invalid": 0,
+    "median_ms": 0.0,
+    "tokens": 0,
+    "calls": 0,
+    "confusion": [
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "report": "图书漂流月报",
+      "text": "五月收到的书比四月多 80 册。",
+      "truth": "支持",
+      "gold": [
+        1
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "图书漂流月报",
+      "text": "五月收到了 100 册儿童读物。",
+      "truth": "支持",
+      "gold": [
+        1,
+        2
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "图书漂流月报",
+      "text": "四月份西区也开放了捐赠箱。",
+      "truth": "矛盾",
+      "gold": [
+        3
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "图书漂流月报",
+      "text": "五月丢失了两本图书。",
+      "truth": "矛盾",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "图书漂流月报",
+      "text": "多数捐赠者住在东区。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "图书漂流月报",
+      "text": "下一个捐赠箱将设在学校门口。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "周三的彩排时长为一个半小时。",
+      "truth": "支持",
+      "gold": [
+        1
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "正式演出当天座位使用率为 90%。",
+      "truth": "支持",
+      "gold": [
+        5
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "正式演出最后在周五举行。",
+      "truth": "矛盾",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "18 名演员都是第一次参加彩排。",
+      "truth": "矛盾",
+      "gold": [
+        2
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "观众给这场演出打了九分。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "小剧场排练记录",
+      "text": "周六演出持续了两个小时。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "乙机的平均耗电量比甲机低 20%。",
+      "truth": "支持",
+      "gold": [
+        2
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "甲机的标称重量为 18000 克。",
+      "truth": "支持",
+      "gold": [
+        3
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "试验时两台设备都打开了节能模式。",
+      "truth": "矛盾",
+      "gold": [
+        5
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "乙机的噪声峰值是 42 分贝。",
+      "truth": "矛盾",
+      "gold": [
+        4
+      ],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "甲机比乙机更安静。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    },
+    {
+      "report": "设备烘干工艺对照",
+      "text": "乙机烘干速度更快。",
+      "truth": "证据不足",
+      "gold": [],
+      "label": "证据不足",
+      "evidence": [],
+      "ms": 0
+    }
+  ]
+}

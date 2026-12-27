@@ -1,0 +1,1316 @@
+{
+ "dataset": "dev",
+ "method": "rag",
+ "model": "qwen",
+ "bge": true,
+ "arch": "arm64",
+ "python": "3.12.13",
+ "code": "cdbc2df34beef0fd",
+ "sha256": "66fe7b7f816eca073037969ee34c703b664b6006f387c3ce1315503c44dc9284",
+ "metrics": {
+  "total": 15,
+  "correct": 8,
+  "ci95": [
+   0.3012,
+   0.7519
+  ],
+  "macro_f1": 0.4977,
+  "proved": 8,
+  "joint": 2,
+  "grounded": 10,
+  "false_support": 0,
+  "invalid": 0,
+  "median_ms": 2233,
+  "p95_ms": 2776,
+  "tokens": 8256,
+  "calls": 15,
+  "settled": 0,
+  "confusion": [
+   [
+    2,
+    3,
+    0
+   ],
+   [
+    0,
+    5,
+    0
+   ],
+   [
+    0,
+    4,
+    1
+   ]
+  ],
+  "recall": [
+   10,
+   10
+  ]
+ },
+ "rows": [
+  {
+   "report": "无线传感器",
+   "text": "室内两组各有 12 台传感器。",
+   "truth": "支持",
+   "gold": [
+    3
+   ],
+   "label": "支持",
+   "reason": "原文3明确A、B组各12台，4说明安装在同一教室，高度一致，支持两组各12台。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验使用 24 台传感器，A、B 两组各 12 台。",
+     "key": 3
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "两组终端均安装在同一间教室，安装高度一致。",
+     "key": 4
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内两组各有 12 台传感器。",
+     "ids": [
+      3,
+      23,
+      4,
+      15,
+      17,
+      16
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      3,
+      4
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      3,
+      4
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      3,
+      4
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 466,
+   "tokens_out": 51,
+   "invalid": false,
+   "ms": 1833,
+   "retrieved": [
+    3,
+    23,
+    4,
+    15,
+    17,
+    16
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组每分钟采样一次。",
+   "truth": "矛盾",
+   "gold": [
+    6
+   ],
+   "label": "矛盾",
+   "reason": "A组每60秒采样，B组每30秒采样，每分钟采样2次，非一次；且B组采样频率未达每分钟一次",
+   "suggestion": "室内B组每30秒采样一次",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "A 组每 60 秒采样一次，B 组每 30 秒采样一次。",
+     "key": 6
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组延迟中位数为 120 毫秒，B 组为 95 毫秒。",
+     "key": 19
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验使用 24 台传感器，A、B 两组各 12 台。",
+     "key": 3
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "采样与上报",
+     "key": 5
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+     "key": 23
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内 B 组每分钟采样一次。",
+     "ids": [
+      6,
+      19,
+      17,
+      3,
+      5,
+      23
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      6,
+      19,
+      17,
+      3,
+      5,
+      23
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 6 条引文。",
+     "ids": [
+      6,
+      19,
+      17,
+      3,
+      5,
+      23
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      6,
+      19,
+      17,
+      3,
+      5,
+      23
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 478,
+   "tokens_out": 82,
+   "invalid": false,
+   "ms": 2421,
+   "retrieved": [
+    6,
+    19,
+    17,
+    3,
+    5,
+    23
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "B 组实际续航时间更长。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "证据不足",
+   "reason": "原文无续航时间数据，无法对比实际续航时间。",
+   "suggestion": "",
+   "evidence": [],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "B 组实际续航时间更长。",
+     "ids": [
+      27,
+      23,
+      6,
+      19,
+      17,
+      26
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "证据不足",
+     "ids": []
+    },
+    {
+     "tool": "证据回填",
+     "detail": "未生成引文，交回人工确认。",
+     "ids": []
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "证据不足",
+     "ids": []
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 502,
+   "tokens_out": 32,
+   "invalid": false,
+   "ms": 1320,
+   "retrieved": [
+    27,
+    23,
+    6,
+    19,
+    17,
+    26
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的送达率相较 A 组提升了 12%。",
+   "truth": "矛盾",
+   "gold": [
+    16,
+    17
+   ],
+   "label": "矛盾",
+   "reason": "B组送达率92% vs A组80%，提升12个百分点，非相对增长12%；原文无相对增长数据。",
+   "suggestion": "室内B组的送达率相较A组提升了12个百分点。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组发出 1000 包，有效送达 800 包，送达率 80%。",
+     "key": 16
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内 B 组的送达率相较 A 组提升了 12%。",
+     "ids": [
+      16,
+      17,
+      26,
+      3,
+      19,
+      12
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 3 条引文。",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 497,
+   "tokens_out": 72,
+   "invalid": false,
+   "ms": 2159,
+   "retrieved": [
+    16,
+    17,
+    26,
+    3,
+    19,
+    12
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的延迟中位数为 0.095 秒。",
+   "truth": "支持",
+   "gold": [
+    19
+   ],
+   "label": "矛盾",
+   "reason": "原文室内B组延迟中位数为95毫秒（0.095秒），与口播一致；但A组为120毫秒，未提及其他组，故仅此一行支持，无矛盾。",
+   "suggestion": "室内 B 组的延迟中位数为 0.095 秒。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组延迟中位数为 120 毫秒，B 组为 95 毫秒。",
+     "key": 19
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组端到端延迟中位数为 140 毫秒。",
+     "key": 27
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内 B 组的延迟中位数为 0.095 秒。",
+     "ids": [
+      19,
+      27,
+      23,
+      17,
+      6,
+      18
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      19,
+      27
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      19,
+      27
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      19,
+      27
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 488,
+   "tokens_out": 93,
+   "invalid": false,
+   "ms": 2776,
+   "retrieved": [
+    19,
+    27,
+    23,
+    17,
+    6,
+    18
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 A 组延迟最大值为 120 毫秒。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "矛盾",
+   "reason": "原文明确A组延迟中位数为120毫秒，非最大值，最大值未记录。",
+   "suggestion": "室内 A 组延迟中位数为 120 毫秒，最大值未知。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组延迟中位数为 120 毫秒，B 组为 95 毫秒。",
+     "key": 19
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内 A 组延迟最大值为 120 毫秒。",
+     "ids": [
+      19,
+      27,
+      20,
+      16,
+      6,
+      3
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      19
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      19
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      19
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 495,
+   "tokens_out": 67,
+   "invalid": false,
+   "ms": 2184,
+   "retrieved": [
+    19,
+    27,
+    20,
+    16,
+    6,
+    3
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外 B 组的送达率达到了 92%。",
+   "truth": "矛盾",
+   "gold": [
+    26
+   ],
+   "label": "矛盾",
+   "reason": "室外B组送达率实为88%，原文[26]明确指出",
+   "suggestion": "室外B组的送达率达到了88%。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室外 B 组的送达率达到了 92%。",
+     "ids": [
+      17,
+      26,
+      16,
+      23,
+      27,
+      12
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      26
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      26
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      26
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 485,
+   "tokens_out": 49,
+   "invalid": false,
+   "ms": 1680,
+   "retrieved": [
+    17,
+    26,
+    16,
+    23,
+    27,
+    12
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内试验持续 48 小时，全程使用同一台网关。",
+   "truth": "支持",
+   "gold": [
+    9
+   ],
+   "label": "支持",
+   "reason": "原文9明确指出室内试验持续48小时，全程使用同一台网关。",
+   "suggestion": "",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验持续 48 小时，全程使用同一台网关。",
+     "key": 9
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内试验持续 48 小时，全程使用同一台网关。",
+     "ids": [
+      9,
+      23,
+      3,
+      1,
+      4,
+      19
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "支持",
+     "ids": [
+      9
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      9
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "支持",
+     "ids": [
+      9
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 460,
+   "tokens_out": 38,
+   "invalid": false,
+   "ms": 1385,
+   "retrieved": [
+    9,
+    23,
+    3,
+    1,
+    4,
+    19
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+   "truth": "支持",
+   "gold": [
+    23
+   ],
+   "label": "矛盾",
+   "reason": "原文B组仅12台，室外复测持续6小时与48小时、全程使用同一网关等冲突，设备数和时长不一致",
+   "suggestion": "室外复测使用B组12台设备，持续6小时，全程使用同一网关",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+     "key": 23
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验使用 24 台传感器，A、B 两组各 12 台。",
+     "key": 3
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验持续 48 小时，全程使用同一台网关。",
+     "key": 9
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组端到端延迟中位数为 140 毫秒。",
+     "key": 27
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室外复测只使用 B 组的 12 台设备，持续 6 小时。",
+     "ids": [
+      23,
+      3,
+      9,
+      21,
+      27,
+      26
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      23,
+      3,
+      9,
+      27,
+      26
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 5 条引文。",
+     "ids": [
+      23,
+      3,
+      9,
+      27,
+      26
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      23,
+      3,
+      9,
+      27,
+      26
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 478,
+   "tokens_out": 85,
+   "invalid": false,
+   "ms": 2417,
+   "retrieved": [
+    23,
+    3,
+    9,
+    21,
+    27,
+    26
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "改用 B 组方案，每台设备的采购成本能降低 20 元。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "矛盾",
+   "reason": "原文未提及设备采购价格或成本变化，无成本数据支持",
+   "suggestion": "改用 B 组方案，每台设备的采购成本能降低 20 元。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "试验未记录电池消耗、芯片温度或设备采购价格。",
+     "key": 29
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "改用 B 组方案，每台设备的采购成本能降低 20 元。",
+     "ids": [
+      23,
+      17,
+      6,
+      29,
+      3,
+      2
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      29
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 1 条引文。",
+     "ids": [
+      29
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      29
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 470,
+   "tokens_out": 56,
+   "invalid": false,
+   "ms": 2014,
+   "retrieved": [
+    23,
+    17,
+    6,
+    29,
+    3,
+    2
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外复测中，B 组送达率比它在室内低 4 个百分点。",
+   "truth": "支持",
+   "gold": [
+    17,
+    26
+   ],
+   "label": "矛盾",
+   "reason": "室外B组送达率88%（[26]），室内B组送达率92%（[17]），室内高于室外，差4个百分点，与口播‘室外比室内低4个百分点’相反",
+   "suggestion": "室外复测中，B组送达率比它在室内高4个百分点。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室外复测中，B 组送达率比它在室内低 4 个百分点。",
+     "ids": [
+      26,
+      16,
+      23,
+      17,
+      21,
+      27
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      26,
+      17
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      26,
+      17
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      26,
+      17
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 495,
+   "tokens_out": 89,
+   "invalid": false,
+   "ms": 2615,
+   "retrieved": [
+    26,
+    16,
+    23,
+    17,
+    21,
+    27
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内 B 组的延迟中位数比 A 组高 25 毫秒。",
+   "truth": "矛盾",
+   "gold": [
+    19
+   ],
+   "label": "矛盾",
+   "reason": "室内A组延迟中位数120毫秒，B组为95毫秒，B组更低，差25毫秒，与口播相反",
+   "suggestion": "室内B组的延迟中位数比A组低25毫秒",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组延迟中位数为 120 毫秒，B 组为 95 毫秒。",
+     "key": 19
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组端到端延迟中位数为 140 毫秒。",
+     "key": 27
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内 B 组的延迟中位数比 A 组高 25 毫秒。",
+     "ids": [
+      19,
+      27,
+      6,
+      23,
+      3,
+      16
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      19,
+      27
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 2 条引文。",
+     "ids": [
+      19,
+      27
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      19,
+      27
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 508,
+   "tokens_out": 75,
+   "invalid": false,
+   "ms": 2254,
+   "retrieved": [
+    19,
+    27,
+    6,
+    23,
+    3,
+    16
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室外送达率的下降完全是场地变化造成的。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "矛盾",
+   "reason": "室外B组送达率88%低于室内B组92%，但场地变化未明确导致下降，且两次试验场地与时长不同，数据无法单独归因。",
+   "suggestion": "室外送达率下降并非完全由场地变化造成。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "两次试验的场地与时长均不同，现有数据无法单独确定场地的影响。",
+     "key": 30
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室外送达率的下降完全是场地变化造成的。",
+     "ids": [
+      26,
+      16,
+      17,
+      12,
+      30,
+      27
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      26,
+      17,
+      30
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 3 条引文。",
+     "ids": [
+      26,
+      17,
+      30
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      26,
+      17,
+      30
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 475,
+   "tokens_out": 75,
+   "invalid": false,
+   "ms": 2235,
+   "retrieved": [
+    26,
+    16,
+    17,
+    12,
+    30,
+    27
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "室内两组总共收到了 1800 个有效包。",
+   "truth": "矛盾",
+   "gold": [
+    16,
+    17
+   ],
+   "label": "矛盾",
+   "reason": "室内A组送达800，B组送达920，合计1720，非1800；室外B组440包未计入室内总和。",
+   "suggestion": "室内两组总共收到了 1720 个有效包。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组发出 1000 包，有效送达 800 包，送达率 80%。",
+     "key": 16
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 3,
+     "quote": "室外 B 组共发出 500 包，有效送达 440 包，送达率 88%。",
+     "key": 26
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "室内两组总共收到了 1800 个有效包。",
+     "ids": [
+      13,
+      16,
+      3,
+      26,
+      17,
+      15
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 3 条引文。",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      16,
+      17,
+      26
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 483,
+   "tokens_out": 82,
+   "invalid": false,
+   "ms": 2522,
+   "retrieved": [
+    13,
+    16,
+    3,
+    26,
+    17,
+    15
+   ]
+  },
+  {
+   "report": "无线传感器",
+   "text": "把网关移到楼上，送达率还能提高。",
+   "truth": "证据不足",
+   "gold": [],
+   "label": "矛盾",
+   "reason": "网关未移动，送达率由80%至92%提升，与移动网关无关联，原句违背数据事实。",
+   "suggestion": "把网关移到楼上，送达率不会提高。",
+   "evidence": [
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "送达率按网关收到的有效数据包数除以该组发包数计算。",
+     "key": 13
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 A 组发出 1000 包，有效送达 800 包，送达率 80%。",
+     "key": 16
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 2,
+     "quote": "室内 B 组发出 1000 包，有效送达 920 包，送达率 92%。",
+     "key": 17
+    },
+    {
+     "source": "data.json",
+     "doc": 0,
+     "page": 1,
+     "quote": "室内试验持续 48 小时，全程使用同一台网关。",
+     "key": 9
+    }
+   ],
+   "trace": [
+    {
+     "tool": "BM25 + BGE 融合检索",
+     "detail": "把网关移到楼上，送达率还能提高。",
+     "ids": [
+      13,
+      16,
+      24,
+      12,
+      17,
+      9
+     ]
+    },
+    {
+     "tool": "模型判定",
+     "detail": "矛盾",
+     "ids": [
+      13,
+      16,
+      17,
+      9
+     ]
+    },
+    {
+     "tool": "证据回填",
+     "detail": "从原文读取 4 条引文。",
+     "ids": [
+      13,
+      16,
+      17,
+      9
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "name": "模型判定",
+     "label": "矛盾",
+     "ids": [
+      13,
+      16,
+      17,
+      9
+     ]
+    }
+   ],
+   "mode": "qwen",
+   "calls": 1,
+   "tokens_in": 460,
+   "tokens_out": 70,
+   "invalid": false,
+   "ms": 2233,
+   "retrieved": [
+    13,
+    16,
+    24,
+    12,
+    17,
+    9
+   ]
+  }
+ ]
+}

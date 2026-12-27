@@ -1,0 +1,2 @@
+-r requirements.in
+mlx-lm>=0.29,<1; sys_platform == 'darwin' and platform_machine == 'arm64'

@@ -1,0 +1,19 @@
+.venv/
+.models/
+.data/
+.cache/
+.runs/
+.env*
+node_modules/
+.DS_Store
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.log
+test-results/
+playwright-report/
+*.sqlite*
+*.part
+# 个人备忘，不随仓库公开
+docs/求职与答辩.md
