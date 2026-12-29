@@ -4,7 +4,7 @@ from fractions import Fraction
 import pytest
 
 from bench.bulletin import spoken
-from voicecheck.quantity import canonical, chinese, parse, plain, show
+from voicecheck.quantity import canonical, chinese, clocks, mask_clocks, parse, plain, show
 
 
 def read(text):
@@ -90,3 +90,45 @@ def test_not_quantities(text):
 def test_offsets_point_into_the_original():
     text = "　室内 Ｂ 组送达率为 ９２％，延迟 95ms。"
     assert [text[q.start : q.end] for q in parse(text)] == ["９２％", "95ms"]
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("第一班是早上七点半发船。", ["07:30"]),
+        ("开船时间定在上午07:50。", ["07:50"]),
+        ("晚上7点25分起直播，每晚九点一刻重播", ["19:25", "21:15"]),
+        ("上午9时30分开幕，20时闭幕", ["09:30", "20:00"]),
+        ("夜里两点收工，晚上十二点关门，中午一点开饭", ["02:00", "00:00", "13:00"]),
+        ("七点二十出发", ["7:20"]),  # 没说早晚，保留不确定
+        ("18:58-20:00 播映", ["18:58", "20:00"]),
+        ("于04时49分结束", ["04:49"]),
+    ],
+)
+def test_clock_times(text, expected):
+    assert [c.render() for c in clocks(text)] == expected
+    assert len(mask_clocks(text)) == len(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["有三点建议", "评分八点五分", "平均八点五", "比分21:15", "《以西结书》18:20经文"]
+    + [
+        "成绩是 2:19:50",
+        "比例 1:50",
+        "以 21:15 获胜",
+        "七点五十万",
+        "三点二十四亿",
+        "下跌20点",
+        "小时候",
+        "第三点半",
+    ],
+)
+def test_text_that_only_looks_like_a_clock(text):
+    assert clocks(text) == []
+
+
+def test_unmarked_hours_match_either_half_of_the_day():
+    (plain_half,), (morning,), (evening,) = map(clocks, ("七点半开始", "早上七点半", "19:30 开始"))
+    assert plain_half.same(morning) and plain_half.same(evening)
+    assert not morning.same(evening)

@@ -9,7 +9,10 @@ from fractions import Fraction
 from .quantity import (
     FALL,
     RISE,
+    Clock,
     Quantity,
+    clocks,
+    mask_clocks,
     parse,
     plain,
     scope,
@@ -456,8 +459,9 @@ def restated(claim, hits, docs):
 
     Returns False when passages with the same wording disagree with each other.
     """
-    frame, said = skeleton(claim)
-    if not said or HEDGED.search(claim) or len(re.sub("⟨.*?⟩", "", frame)) < 2:
+    frame, said = skeleton(mask_clocks(claim))
+    times = clocks(claim)
+    if not (said or times) or HEDGED.search(claim) or len(re.sub("⟨.*?⟩", "", frame)) < 2:
         return None
     asked = {q.value for q in parse(claim) if q.kind == "年份"}
     verdicts = []
@@ -467,7 +471,7 @@ def restated(claim, hits, docs):
             continue
         years = origin(doc)
         for text in statements(doc["quote"]):
-            other, found = skeleton(text)
+            other, found = skeleton(mask_clocks(text))
             expected = frame
             if years and "⟨年份" not in other:
                 if asked and asked != years:
@@ -475,6 +479,9 @@ def restated(claim, hits, docs):
                 expected = re.sub(r"⟨年份\d+⟩", "", frame)
             if _unify(expected) != _unify(other) or len(said) != len(found):
                 continue
+            given = clocks(text)
+            if len(times) != len(given) or not all(map(Clock.same, times, given)):
+                continue  # 早上八点和下午两点可以各有一班，时刻不同不等于说错
             pairs = list(zip(said, found))
             if not _same_scope(claim, text, annual(doc)):
                 continue
@@ -486,7 +493,7 @@ def restated(claim, hits, docs):
             ):
                 continue  # “超过 100”与“超过 90”可以同时成立
             if not wrong:
-                same = all(a.text == b.text for a, b in pairs)
+                same = all(a.text == b.text for a, b in [*pairs, *zip(times, given)])
                 reason = "与资料原文相符。" if same else "换算后与资料数值一致。"
                 verdicts.append(_verdict(True, ids, reason, ""))
                 break
@@ -547,9 +554,9 @@ def link_notes(claim, hits, docs):
 def number_notes(claim, hits, docs):
     """Calculator notes for the model, with provenance for each operand."""
     said = [q for q in parse(claim) if q.kind not in ("年份", "日期")]
+    notes = [f"口播“{c.text}” = {c.render()}" for c in clocks(claim) if ":" not in plain(c.text)]
     if not said and not re.search("翻倍|翻一番|多数|少数|过半", claim):
-        return []
-    notes = []
+        return notes
     for q in said:
         if q.kind not in ("数值", "周期") and not re.search(r"\d", q.text):
             notes.append(f"口播“{q.text}” = {q.render(q.value)}")
@@ -630,11 +637,30 @@ STATISTICS = [
     ("方差", "标准差"),
     ("样本量",),
 ]
+UNREAD = re.compile("[\\d一二两三四五六七八九十]\\s*[点时:：]")
 CAUSAL = re.compile("造成|导致|必然|引起|完全是|归因|全靠|得益于|因为")
 UNPROVEN = re.compile(
     "(?:无法|不能|未|尚不).{0,8}(?:确定|说明|证明|推断|明确|控制|排除).{0,12}(?:原因|因素|因果|影响|导致|变量)|"
     "(?:原因|因素|影响|变量).{0,10}(?:未控制|未排除|尚不明确|无法确定|未证明)"
 )
+
+
+ENDPOINT = re.compile(
+    r"\s*[才就准时正式]*(?:开[门馆场业放始幕播]|营业|关[门闭]|闭[馆幕]|结束|打烊|停止|截止|收[工场])"
+)
+
+
+def _open(clock, given, claim, text):
+    """08:20 至 22:00 开放，说中午十二点还开着并没有错，说八点半才开门就错了。"""
+    if ENDPOINT.match(claim[clock.end :]):
+        return False
+    for a, b in zip(given, given[1:]):
+        if re.fullmatch(r"\s*[-~—–至到]+\s*", text[a.end : b.start]):
+            length = (b.minutes - a.minutes) % 1440
+            options = [clock.minutes] + [clock.minutes + 720] * (not clock.certain)
+            if any((m - a.minutes) % 1440 <= length for m in options):
+                return True
+    return False
 
 
 def review(claim, action, hits, docs):
@@ -662,4 +688,16 @@ def review(claim, action, hits, docs):
         known |= origin(docs[k - 1])
     if years and known and not years & known:
         return missing("引用的资料没有覆盖口播所说的年份，不能据此判断对错。")
+    given = clocks(cited)
+    # 资料给了时长时，口播的时刻可能是推算出来的；还有没认出的时刻时，也不能断定对不上。
+    derived = any(q.kind == "时长" for q in parse(cited)) or UNREAD.search(mask_clocks(cited))
+    if action["label"] == "支持" and given and not derived:
+        for c in clocks(claim):
+            if (
+                not c.loose
+                and not any(c.same(g) for g in given)
+                and not _open(c, given, claim, cited)
+            ):
+                written = "、".join(dict.fromkeys(g.text for g in given[:3]))
+                return missing(f"资料写的是 {written}，口播说的是{c.text}，时刻对不上，请核对。")
     return action

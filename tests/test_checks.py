@@ -395,3 +395,50 @@ def test_suggestion_can_be_read_aloud(raw):
     from voicecheck.agent import spoken_line
 
     assert spoken_line(raw) == "送达率为 88%。"
+
+
+FERRY = ["首班船早上07:50从码头出发。", "末班船18:30从码头出发。"]
+
+
+@pytest.mark.parametrize(
+    "lines, claim, label",
+    [
+        (FERRY, "首班船早上七点五十从码头出发。", YES),
+        (FERRY, "末班船晚上六点半从码头出发。", YES),
+        (FERRY, "首班船早上七点半从码头出发。", None),  # 交给模型，程序不据此说它错
+        (FERRY, "末班船早上六点半从码头出发。", None),
+        (["上午8点的气温为20度。"], "下午两点的气温为25度。", None),
+        (["上午8点的气温为20度。"], "上午八点的气温为25度。", NO),
+    ],
+)
+def test_clock_times_in_restatements(lines, claim, label):
+    assert verdict(lines, claim) == label
+
+
+@pytest.mark.parametrize(
+    "cited, claim, label",
+    [
+        ("开船时间定在上午07:50。", "第一班是早上七点半发船。", NA),
+        ("开船时间定在上午07:50。", "第一班是早上七点五十发船。", YES),
+        ("晚会19:30开始。", "晚会七点半开始。", YES),
+        ("晚会19:30开始。", "晚会早上七点半开始。", NA),
+        ("讲座19:00开始，持续一个半小时。", "讲座晚上八点半结束。", YES),  # 可以推算出来
+        ("开船时间定在上午07:50。", "第一班八点左右发船。", YES),
+        ("上午9时彩排，7点开演。", "晚上八点开演。", YES),  # 有没认出的时刻，不否决
+        ("船从码头出发。", "第一班是早上七点半发船。", YES),
+        ("自习区08:20至22:00开放。", "中午十二点自习区还开着。", YES),
+        ("自习区08:20至22:00开放。", "自习区晚上十一点还开着。", NA),
+        ("自习区08:20至22:00开放。", "自习区早上八点半才开门。", NA),
+        ("自习区08:20至22:00开放。", "自习区早上八点二十开门。", YES),
+        ("酒吧20:00-02:00营业。", "酒吧凌晨一点还开着。", YES),
+    ],
+)
+def test_a_wrong_clock_time_cannot_be_supported(cited, claim, label):
+    action = dict(label=YES, ids=[1], reason="", suggestion="")
+    assert review(claim, action, [1], index(cited).docs)["label"] == label
+
+
+def test_spoken_clock_times_are_translated_for_the_model():
+    docs = index("开船时间定在上午07:50。").docs
+    assert number_notes("第一班是早上七点半发船。", [1], docs) == ["口播“早上七点半” = 07:30"]
+    assert number_notes("第一班是07:30发船。", [1], docs) == []

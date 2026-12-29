@@ -82,3 +82,11 @@ def test_bulletin_gold_passages_contain_the_fact():
                 assert any(q.kind not in ("年份", "日期") for q in parse(docs[k - 1]["quote"]))
         names[split] = {k for case in items for k in case["gold"]}
     assert not names["calib"] & names["test"]
+
+
+def test_clock_cases_cite_existing_passages():
+    for item in json.loads((ROOT / "bench/clock.json").read_text()):
+        size = sum(map(len, item["pages"]))
+        for text, label, gold in item["cases"]:
+            assert label in ("支持", "矛盾", "证据不足"), text
+            assert bool(gold) == (label != "证据不足") and all(1 <= g <= size for g in gold), text

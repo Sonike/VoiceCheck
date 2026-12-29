@@ -383,6 +383,119 @@ def _ranges(items: list[Quantity], text: str) -> list[Quantity]:
     return result
 
 
+@dataclass(frozen=True)
+class Clock:
+    """A time of day. ``certain`` is False when 七点半 could be morning or evening."""
+
+    minutes: int
+    certain: bool
+    start: int
+    end: int
+    text: str
+    loose: bool = False
+    """七点半左右、七点半之前：不是一个确切的时刻。"""
+
+    def same(self, other: Clock) -> bool:
+        gap = self.minutes - other.minutes
+        return not gap or (not (self.certain and other.certain) and gap % 720 == 0)
+
+    def render(self) -> str:
+        hour = f"{self.minutes // 60:02d}" if self.certain else str(self.minutes // 60)
+        return f"{hour}:{self.minutes % 60:02d}"
+
+
+_TENS = r"[二三四五]?十[一二三四五六七八九]?"
+_CLOCK = re.compile(
+    rf"""
+    (?P<period>凌晨|清晨|清早|早晨|早上|上午|[今明昨每当]早|中午|正午|午后|下午|傍晚
+        |晚上|晚间|[今明昨每当]晚|深夜|夜里|夜间|半夜)?\s*
+    (?<![\d:.零〇一二两三四五六七八九十百千万亿第])
+    (?:
+      (?P<h24>[01]?\d|2[0-4])\s*:\s*(?P<m24>[0-5]\d)(?![\d:]|\.\d)
+    | (?P<hour>2[0-4]|[01]?\d|二十[一二三四]?|十[一二三四五六七八九]?|[零〇一二两三四五六七八九])\s*
+      (?:点|时(?![间长候代期速段刻区差]))
+      (?: (?P<word>半(?![个小天年])|整|钟|一刻|三刻)
+        | (?P<minute>[0-5]?\d|{_TENS}|[零〇][一二三四五六七八九]|[一二三四五六七八九])\s*(?P<unit>分(?![之钟]))?
+      )?
+      (?![\d零〇一二两三四五六七八九十百千万亿%])
+    )
+    """,
+    re.X,
+)
+_WHEN = re.compile(r"(?:[于在从自至到]|时间[为是:]?|时刻[为是:]?|定[在为]|\d\s*[-~—–])\s*$")
+_THEN = re.compile(
+    r"\s*(?:$|[，。,;；、!！]|准时|正式|左右|[前后]|[之以][前后]|[-~—–至到]|[开出发起抵结集截关闭播])"
+)
+_SCORE = re.compile(r"(?:比分|比例|比率|画幅|经文|以|》)[是为:]?\s*$")
+_LOOSE = re.compile(r"\s*(?:左右|上下|许|多|[前后]|[之以过][前后])")
+
+
+def _hour(hour: int, period: str) -> tuple[int, bool]:
+    """24-hour value and whether the half of the day is known."""
+    if hour > 12 or not hour:
+        return hour % 24, True
+    if not period:
+        return hour, False
+    if period in ("下午", "午后", "傍晚"):
+        return hour % 12 + 12, True
+    if period in ("中午", "正午"):
+        return (hour if hour > 9 else hour + 12), True
+    if "晚" in period or "夜" in period:
+        return (hour % 12 if hour in (12, 1, 2, 3, 4) else hour + 12), True
+    return (0 if hour == 12 and period == "凌晨" else hour), True
+
+
+def clocks(text: str) -> list[Clock]:
+    """Times of day. 比分 21:15、经文 18:20、三点建议、八点五分 without a cue are left alone."""
+    folded, where = _fold(text)
+    found = []
+    for m in _CLOCK.finditer(folded):
+        period, before, after = m["period"] or "", folded[: m.start()], folded[m.end() :]
+        if m["h24"]:
+            hour, minute = int(m["h24"]), int(m["m24"])
+            padded = m["h24"].startswith("0")
+            if _SCORE.search(before) or re.match(
+                r"\s*(?:获?胜|击败|战胜|领先|落后|比|经文)", after
+            ):
+                continue
+            clear = period or padded or hour > 12
+            if not (clear or _WHEN.search(before) or _THEN.match(after)):
+                continue
+        else:
+            hour, raw = int(number(m["hour"])), m["minute"]
+            minute = {"半": 30, "一刻": 15, "三刻": 45}.get(m["word"], 0)
+            if raw:
+                minute = int(number(raw.lstrip("零〇") or "零"))
+                # 评分八点五分 is 8.5 points, so a lone digit needs 早上 or 晚上 in front.
+                if not period and (len(raw) == 1 or not (m["unit"] or _THEN.match(after))):
+                    continue
+                if not m["unit"] and len(raw) == 1:
+                    continue
+            elif not (period or m["word"] or (hour > 12 and "时" in m[0])):
+                continue  # 有三点建议、下跌 20 点；但“20 时”只能是时刻
+            padded = m["hour"].startswith("0")
+        if hour == 24 and minute:
+            continue
+        value, certain = (hour, True) if padded else _hour(hour, period)
+        start, end = where[m.start()], where[m.end() - 1] + 1
+        while text[start].isspace():
+            start += 1
+        loose = bool(
+            _LOOSE.match(after)
+            or _ABOUT.search(before)
+            or re.search("不[早晚]于$|最[早晚]$", before)
+        )
+        found.append(Clock(value * 60 + minute, certain, start, end, text[start:end], loose))
+    return found
+
+
+def mask_clocks(text: str) -> str:
+    """Hide times of day behind a private character, keeping every offset."""
+    for c in clocks(text):
+        text = text[: c.start] + "\ue000" * (c.end - c.start) + text[c.end :]
+    return text
+
+
 def plain(text: str) -> str:
     """Width and spacing folded, case kept. 1 MW and 1 mW must stay different."""
     text = unicodedata.normalize("NFKC", text).strip()
@@ -453,6 +566,7 @@ def skeleton(text: str) -> tuple[str, list[Quantity]]:
     frame = re.sub("[比较]上年(?:末|底|同期)?|同比|环比", "", frame)
     frame = re.sub(r"(⟨年份\d+⟩)[年末底]?", r"\1", frame)
     frame = re.sub(r"(?<![不非未并])(?:达到|达|为|是)(?=⟨)", "", frame)
+    frame = re.sub("\ue000+", "⟨时刻⟩", frame)
     return re.sub("了|一共|总共|共|初步核算|其中|全年|年末|年底", "", frame), kept
 
 
