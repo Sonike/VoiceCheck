@@ -46,7 +46,10 @@ function App() {
       history(jobs);
       if (init && jobs.length) {
         let key = localStorage.getItem("vc-current");
-        await pick(jobs.find((x) => x.id === key)?.id || jobs[0].id);
+        const id = jobs.find((x) => x.id === key)?.id || jobs[0].id;
+        const last = await api<Task>("jobs/" + id);
+        // 只恢复项目，不切换页面：加载期间用户可能已经点开了别的页。
+        update((current) => current ?? last);
       }
     } catch (e) {
       failed(e);

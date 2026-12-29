@@ -141,3 +141,20 @@ test("工作台标注程序核算且未调用模型的段落", async ({ page }) 
   await page.getByRole("button", { name: "载入视频样例" }).click();
   await expect(page.getByText("程序核算，未调用模型")).toBeVisible();
 });
+
+test("启动时恢复上次项目，不会顶掉用户已点开的页面", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/api\/jobs\/[0-9a-f]+$/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "项目记录", exact: true }).click();
+  const restored = page.waitForResponse(/\/api\/jobs\/[0-9a-f]+$/);
+  release();
+  await restored;
+  await expect(page.getByRole("heading", { name: "项目记录" })).toBeVisible();
+  await page.getByRole("button", { name: "审校工作台", exact: true }).click();
+  await expect(page.getByText("口播原句")).toBeVisible();
+});
