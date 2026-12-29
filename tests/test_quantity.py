@@ -132,3 +132,35 @@ def test_unmarked_hours_match_either_half_of_the_day():
     (plain_half,), (morning,), (evening,) = map(clocks, ("七点半开始", "早上七点半", "19:30 开始"))
     assert plain_half.same(morning) and plain_half.same(evening)
     assert not morning.same(evening)
+
+
+def test_every_minute_of_the_day_reads_the_same_in_every_style():
+    def period(hour):
+        for limit, name in ((5, "凌晨"), (11, "上午"), (13, "中午"), (18, "下午"), (24, "晚上")):
+            if hour < limit:
+                return name
+
+    for now in range(1440):
+        hour, minute = divmod(now, 60)
+        half = hour if hour < 13 else hour - 12
+        tail = f"零{'零一二三四五六七八九'[minute]}分" if 0 < minute < 10 else ""
+        tail = tail or (f"{spoken(str(minute))}分" if minute else "整")
+        styles = [
+            f"{hour:02d}:{minute:02d}",
+            f"{period(hour)}{half}:{minute:02d}",
+            f"{period(hour)}{half:02d}:{minute:02d}",
+            f"{period(hour)}{half}时{minute}分",
+            f"{period(hour)}{spoken(str(half))}点{tail}",
+        ]
+        for text in styles:
+            (clock,) = clocks(text + "开始")
+            # 单写 10:00 可能是上午也可能是晚上，07:00 和 19:00 不会有歧义。
+            sure = text[0] not in "0123456789" or not 10 <= hour <= 12
+            assert (clock.minutes, clock.certain) == (now, sure), text
+
+
+@pytest.mark.parametrize(
+    "text", ["不到七点半就开了", "过了七点半才开", "早于七点半开", "最晚七点半到"]
+)
+def test_bounded_clock_times_are_not_exact(text):
+    assert [c.loose for c in clocks(text)] == [True]

@@ -98,7 +98,7 @@ docker compose up --build
 | `voicecheck/jobs.py`、`storage.py`、`app.py` | 任务队列、断点保存、HTTP 接口 |
 | `voicecheck/inputs.py`、`media.py`、`vision.py` | 文件与字幕解析、语音对齐、画面核对 |
 | `frontend/` → `web/` | React + TypeScript 工作台与构建产物 |
-| `bench/`、`tests/` | 评测数据与工具、260 余项自动测试 |
+| `bench/`、`tests/` | 评测数据与工具、280 余项自动测试 |
 
 ## 来源与许可
 

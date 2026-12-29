@@ -405,10 +405,11 @@ class Clock:
 
 
 _TENS = r"[二三四五]?十[一二三四五六七八九]?"
+# 今明昨每 stay outside the match: 昨早 and 明早 are different facts even at the same hour.
 _CLOCK = re.compile(
     rf"""
-    (?P<period>凌晨|清晨|清早|早晨|早上|上午|[今明昨每当]早|中午|正午|午后|下午|傍晚
-        |晚上|晚间|[今明昨每当]晚|深夜|夜里|夜间|半夜)?\s*
+    (?P<period>凌晨|清晨|清早|早晨|早上|上午|(?<=[今明昨每当])早|中午|正午|午后|下午|傍晚
+        |晚上|晚间|(?<=[今明昨每当])晚|深夜|夜里|夜间|半夜)?\s*
     (?<![\d:.零〇一二两三四五六七八九十百千万亿第])
     (?:
       (?P<h24>[01]?\d|2[0-4])\s*:\s*(?P<m24>[0-5]\d)(?![\d:]|\.\d)
@@ -427,6 +428,7 @@ _THEN = re.compile(
     r"\s*(?:$|[，。,;；、!！]|准时|正式|左右|[前后]|[之以][前后]|[-~—–至到]|[开出发起抵结集截关闭播])"
 )
 _SCORE = re.compile(r"(?:比分|比例|比率|画幅|经文|以|》)[是为:]?\s*$")
+_NEAR = re.compile(r"(?:不到|不足|没到|未到|超过|过了?|[早晚]于|最[早晚])\s*$")
 _LOOSE = re.compile(r"\s*(?:左右|上下|许|多|[前后]|[之以过][前后])")
 
 
@@ -476,15 +478,12 @@ def clocks(text: str) -> list[Clock]:
             padded = m["hour"].startswith("0")
         if hour == 24 and minute:
             continue
-        value, certain = (hour, True) if padded else _hour(hour, period)
+        # 下午02:30 仍是 14:30：写明了早晚就以它为准，前导零只在没写时说明是 24 小时制。
+        value, certain = (hour, True) if padded and not period else _hour(hour, period)
         start, end = where[m.start()], where[m.end() - 1] + 1
         while text[start].isspace():
             start += 1
-        loose = bool(
-            _LOOSE.match(after)
-            or _ABOUT.search(before)
-            or re.search("不[早晚]于$|最[早晚]$", before)
-        )
+        loose = bool(_LOOSE.match(after) or _ABOUT.search(before) or _NEAR.search(before))
         found.append(Clock(value * 60 + minute, certain, start, end, text[start:end], loose))
     return found
 
