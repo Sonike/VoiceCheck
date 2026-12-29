@@ -6,6 +6,7 @@
 | `bulletin-calib.json`、`bulletin-test.json` | 36 / 90 句，由两年统计公报的真实数值变换而来 | 同上，两份使用的指标不重叠 |
 | `lookup-calib.json`、`lookup-test.json` | 36 / 30 句，对象与参数写在两处，靠编号相连 | calib 由模板生成。test 由另一个模型在没看过判定代码的情况下出题 |
 | `development.json`、`scenarios.json`、`holdout.json` | 自编短文 15 / 18 / 18 句 | 开发集，错例都已分析过 |
+| `clock.json`、`followup/` | 时刻题 28 句，以及补上时刻核对前后的结果 | 前 11 句用来改规则，后 17 句定稿后才跑 |
 | `results/` | 每种方案的逐句结果、阶段判断和工具轨迹 | `python -m bench.report` 由它生成全部表格 |
 | `archive/round-1/` | 第一轮测试集与结果 | 看过结果后又改了判定，因此退役并保留 |
 | `archive/development.json` | 各版本在校准集上的成绩、被放弃的做法、规则第一版的对抗结果 | 历史记录，当时的代码没有保留 |

@@ -27,6 +27,7 @@
 - 判定代码冻结后才跑测试集。公报题的标签由数值变换方式决定，两跳题由另一个模型在没看过判定代码的情况下出。
 - CFEVER 每句配 5 个页面，可判定的句子保证其中有证据，所以测的是在给定资料里查找和判断，不能与公开榜单直接比较。
 - 代价：CFEVER 上误判为“有依据”的由 8 句增加到 18 句，中位耗时由 4.9 秒增加到 14.8 秒。第一轮测试因为定稿前漏跑开发集而作废，经过写在 [评测报告](docs/评测报告.md) 里。
+- 以上成绩对应 [`eval-2026-12`](https://github.com/Sonike/VoiceCheck/tree/eval-2026-12) 的判定代码。之后补上的时刻核对单独验证，没有计入。
 - 逐句结果、阶段判断和工具轨迹都在 [bench/results](bench/results)，`python -m bench.report` 可以重新算出这些指标。
 
 ## 工作方式
@@ -97,7 +98,7 @@ docker compose up --build
 | `voicecheck/jobs.py`、`storage.py`、`app.py` | 任务队列、断点保存、HTTP 接口 |
 | `voicecheck/inputs.py`、`media.py`、`vision.py` | 文件与字幕解析、语音对齐、画面核对 |
 | `frontend/` → `web/` | React + TypeScript 工作台与构建产物 |
-| `bench/`、`tests/` | 评测数据与工具、220 余项自动测试 |
+| `bench/`、`tests/` | 评测数据与工具、280 余项自动测试 |
 
 ## 来源与许可
 

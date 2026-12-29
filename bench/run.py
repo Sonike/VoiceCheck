@@ -28,6 +28,7 @@ SETS = [
     "dev",
     "transfer",
     "holdout",
+    "clock",
     "cfever-calib",
     "cfever-test",
     "bulletin-calib",
@@ -94,9 +95,8 @@ def cases(name):
             [(c["text"], c["label"], c["gold"]) for c in items],
         )
     else:
-        for item in json.loads(
-            (HERE / ("scenarios.json" if name == "transfer" else "holdout.json")).read_text()
-        ):
+        files = dict(transfer="scenarios.json", holdout="holdout.json", clock="clock.json")
+        for item in json.loads((HERE / files[name]).read_text()):
             yield (
                 item["title"],
                 [
